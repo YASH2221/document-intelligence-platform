@@ -1,0 +1,97 @@
+[
+  {
+    "description": "Happy Path (Auto Approves) - All data meets threshold",
+    "payload": {
+      "envelope_id": "env_20260324_08841",
+      "schema_version": "envelope-v1",
+      "tenant": {
+        "id": "sample_logistics",
+        "name": "Sample Logistics Inc."
+      },
+      "document": {
+        "type": "shipping_manifest",
+        "filename": "manifest_20260324_08841.pdf",
+        "page_count": 3
+      },
+      "extraction": {
+        "shipment_id":    { "value": "SHP-2026-08841",           "confidence": 0.94 },
+        "ship_date":      { "value": "2026-03-20",                "confidence": 0.89 },
+        "recipient_name": { "value": "Johansson & Bäckström AB",  "confidence": 0.91 },
+        "commodity_code": { "value": "8471.30.0100",              "confidence": 0.85 },
+        "commodity_desc": { "value": "portable digital automatic data processing machine under 10kg", "confidence": 0.96 }
+      },
+      "processing_instructions": {
+        "workflow": "manifest-v1",
+        "confidence_threshold": 0.80,
+        "hitl_on_failure": true
+      },
+      "validation_results": null,
+      "matching_results": null,
+      "decision": null,
+      "audit": []
+    }
+  },
+  {
+    "description": "Low Commodity Confidence (Triggers LLM Match on /process)",
+    "payload": {
+      "envelope_id": "env_20260324_08842",
+      "schema_version": "envelope-v1",
+      "tenant": {
+        "id": "sample_logistics",
+        "name": "Sample Logistics Inc."
+      },
+      "document": {
+        "type": "shipping_manifest",
+        "filename": "manifest_bad_barcode.pdf",
+        "page_count": 1
+      },
+      "extraction": {
+        "shipment_id":    { "value": "SHP-2026-08842",           "confidence": 0.94 },
+        "ship_date":      { "value": "2026-03-20",                "confidence": 0.89 },
+        "recipient_name": { "value": "Johansson & Bäckström AB",  "confidence": 0.91 },
+        "commodity_code": { "value": "8471.XXXXXX",               "confidence": 0.58 }, 
+        "commodity_desc": { "value": "portable digital automatic data processing machine under 10kg", "confidence": 0.96 }
+      },
+      "processing_instructions": {
+        "workflow": "manifest-v1",
+        "confidence_threshold": 0.80,
+        "hitl_on_failure": true
+      },
+      "validation_results": null,
+      "matching_results": null,
+      "decision": null,
+      "audit": []
+    }
+  },
+  {
+    "description": "Invalid Schema (Missing Recipient Name - Returns 422)",
+    "payload": {
+      "envelope_id": "env_20260324_08843",
+      "schema_version": "envelope-v1",
+      "tenant": {
+        "id": "sample_logistics",
+        "name": "Sample Logistics Inc."
+      },
+      "document": {
+        "type": "shipping_manifest",
+        "filename": "manifest_missing.pdf",
+        "page_count": 1
+      },
+      "extraction": {
+        "shipment_id":    { "value": "SHP-2026-08843",           "confidence": 0.94 },
+        "ship_date":      { "value": "2026-03-20",                "confidence": 0.89 },
+        "commodity_code": { "value": "8471.30.0100",              "confidence": 0.85 },
+        "commodity_desc": { "value": "portable digital automatic data processing machine under 10kg", "confidence": 0.96 }
+      },
+      "processing_instructions": {
+        "workflow": "manifest-v1",
+        "confidence_threshold": 0.80,
+        "hitl_on_failure": true
+      },
+      "validation_results": null,
+      "matching_results": null,
+      "decision": null,
+      "audit": []
+    }
+  }
+]
